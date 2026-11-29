@@ -166,8 +166,11 @@ $env:BLS_CONTACT = 'you@example.com'; node update-data.mjs
 ```
 
 Downloads are cached in `.bls-cache/` (git-ignored); without `BLS_CONTACT` the
-script rebuilds from the cache. Afterwards, update the date range in
-`index.html` (header, description, About text) and in this README.
+script rebuilds from the cache. `node tools/compare-csv.mjs` then shows what
+the rebuild changed against the last committed CSV: the months added, the
+cells BLS revised and any value that went missing (see [Checks](#checks)).
+Afterwards, update the date range in `index.html` (header, description, About
+text) and in this README.
 
 ## Link previews
 
@@ -176,18 +179,51 @@ description and a picture, [docs/link-preview.png](docs/link-preview.png). The
 tags behind it sit in the `<head>` of `index.html`. Sites read them without
 running any script and never see the part of a link after `#`, so every shared
 view gets the same card. The tags hold the demo's full address, so a copy
-hosted somewhere else has to change `og:url` and `og:image`.
+hosted somewhere else has to change `og:url` and `og:image`, and `SITE` in
+`tools/common.mjs`, which the checks compare them with.
 
 The picture is a 1200×630 capture of
 [docs/link-preview.html](docs/link-preview.html), which draws the atlas's
 opening map (participation rate, February 2020) from the CSV with the app's
-own color scale. To retake it, start the app (`node serve.mjs`) and run this
-from the project folder:
+own color scale. To retake it, run this from the project folder:
 
-```powershell
-& "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --user-data-dir="$env:TEMP\link-preview-chrome" --window-size=1200,630 --force-device-scale-factor=1 --disable-lcd-text --virtual-time-budget=10000 --screenshot="$PWD\docs\link-preview.png" http://localhost:8123/docs/link-preview.html
+```bash
+node tools/render-card.mjs
 ```
 
-The file is replaced a few seconds later (on macOS or Linux only the path to
-Chrome and the two folder variables differ). Sites and apps keep their own copy
-of a card, some for weeks, so a new picture shows up slowly.
+It replaces the file a few seconds later and prints the card's layout
+measurements, so text that no longer fits shows up as numbers
+([Checks](#checks) says what the script needs). Sites and apps keep their own
+copy of a card, some for weeks, so a new picture shows up slowly.
+
+## Checks
+
+The scripts in `tools/` check a change before and after it is published. They
+need Node 22 or newer and an installed Chrome or Firefox, and nothing from npm.
+The browsers run headless with a throwaway profile, so one you have open is
+left alone, and the scripts start their own copy of the app on a spare port,
+so nothing has to be running.
+
+| Command | What it does |
+|---|---|
+| `node tools/chrome-check.mjs` | Chrome with real mouse and key input: the map's colors after quick metric and month changes, playback and pause (7 checks) |
+| `node tools/firefox-check.mjs` | Firefox with real mouse and key input: loading, layout, the keyboard, the dialog, the timeline, the map, the state list, playback, shared links and a phone-sized window (63 checks, about a minute). A word after the command runs only the groups whose name contains it |
+| `node tools/preview-check.mjs` | Reads the page as a link-preview crawler does and checks the tags and the picture (16 checks) |
+| `node tools/compare-csv.mjs` | After a data rebuild: what changed against the last committed CSV, and whether the new figures are consistent |
+| `node tools/screenshots.mjs` | Retakes `docs/screenshot.png` and `docs/screenshot-dark.png` |
+| `node tools/render-card.mjs` | Retakes `docs/link-preview.png` and prints the card's layout measurements |
+| `node tools/png-diff.mjs a.png b.png` | Says whether two pictures differ, by how much and where |
+
+Add `live` to any of the first three to check the published site instead of
+this folder; the Firefox script then runs two checks of its own. A script ends
+with a non-zero exit code when a check fails (`png-diff.mjs`: when the pictures
+differ).
+
+On the machine that took them, `screenshots.mjs` and `render-card.mjs`
+reproduce the committed pictures byte for byte, so after a change `git status`
+shows at once whether a picture moved. Another machine or Chrome version draws
+text slightly differently.
+
+Chrome and Firefox are looked for where Windows installs them; set
+`CHROME_PATH` or `FIREFOX_PATH` to use another program file. The scripts were
+written and run on Windows and have not been tried on another system.
