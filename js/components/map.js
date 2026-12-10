@@ -2,8 +2,8 @@
    geographic layer (TopoJSON fetched async), crossfaded by view state.
    Owns the legend and the contextual map note. */
 
-import { MISSING, fin, dur, textOn, metricById, fmtMonth } from '../config.js?v=20261118';
-import { NO_DATA_ID } from '../data.js?v=20261118';
+import { MISSING, fin, dur, textOn, metricById, fmtMonth } from '../config.js?v=20261210';
+import { NO_DATA_ID } from '../data.js?v=20261210';
 
 const TOPO_URL = 'https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-albers-10m.json';
 /* ^ the -albers variant is pre-projected to the 975×610 viewBox */

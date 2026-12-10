@@ -6,13 +6,13 @@
 <title>Link preview image · The Shape of American Work</title>
 <link rel="icon" href="data:,">
 <!-- The picture that link previews show, docs/link-preview.png, is a 1200×630 capture of this
-     page (the README's "Link previews" section has the command). The map is the atlas's
+     page (DETAILS.md's "Link previews" section has the command). The map is the atlas's
      opening view, drawn from the CSV with the app's own color scale, and the colors and
      fonts come from styles.css, so the picture follows the app when it is captured again. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=20261118">
+<link rel="stylesheet" href="../styles.css?v=20261210">
 <style>
 /* Sizes are for the full 1200×630 picture; previews show it at a third to a half of that,
    so nothing that matters is smaller than the legend's labels. */
@@ -88,8 +88,8 @@ body { padding: 0; }
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha256-kSERCY6plQOm9JZzYdK73J2/WM+cZ4yOJ+WwLRoH8ME=" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha256-Jc0CrkhsxQY+AhWk5M+xXeg3AMh6xIusTVfcaq8+u4k=" crossorigin="anonymous"></script>
 <script type="module">
-import { DATA_URL, metricById, fmtMonth } from '../js/config.js?v=20261118';
-import { loadData } from '../js/data.js?v=20261118';
+import { DATA_URL, metricById, fmtMonth } from '../js/config.js?v=20261210';
+import { loadData } from '../js/data.js?v=20261210';
 
 const TOPO_URL = 'https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-albers-10m.json';
 

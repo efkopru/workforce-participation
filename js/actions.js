@@ -2,7 +2,7 @@
    directly, so every behavior (play, scrub, chapter jumps, selection)
    has exactly one implementation. */
 
-import { toast } from './ui.js?v=20261118';
+import { toast } from './ui.js?v=20261210';
 
 const TICK_MS = 340;          // playback speed: one month per tick
 

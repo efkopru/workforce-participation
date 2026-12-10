@@ -35,7 +35,7 @@ Every module URL carries the same `?v=` tag (`styles.css` and `js/main.js` in
 `index.html`, each `import` under `js/`, and the page that draws the
 [link-preview picture](#link-previews)), so a browser never pairs a cached
 module with a newer one. After changing any of them, replace the tag everywhere
-in one find-and-replace — it is `v=20261118` now.
+in one find-and-replace — it is `v=20261210` now.
 
 D3 and TopoJSON load from jsDelivr at exact versions with integrity hashes, so
 the browser refuses a file that differs from the one the app was tested with.

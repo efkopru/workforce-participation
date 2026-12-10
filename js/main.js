@@ -4,21 +4,21 @@
 
    Every module URL in the app carries the same ?v= tag, so a browser never pairs a cached
    module with a newer one. Changing any module means replacing the tag everywhere at once
-   (see "Run it" in the README). */
+   (see "Run it" in DETAILS.md). */
 
-import { DATA_URL } from './config.js?v=20261118';
-import { loadData } from './data.js?v=20261118';
-import { createStore } from './store.js?v=20261118';
-import { createActions } from './actions.js?v=20261118';
-import { initModal, initTheme, isModalOpen, showLoadError } from './ui.js?v=20261118';
-import { initialStateFromHash, bindPermalink } from './permalink.js?v=20261118';
-import { createMetricBar } from './components/metricBar.js?v=20261118';
-import { createViewToggle } from './components/viewToggle.js?v=20261118';
-import { createTooltip } from './components/tooltip.js?v=20261118';
-import { createMap } from './components/map.js?v=20261118';
-import { createTimeline } from './components/timeline.js?v=20261118';
-import { createChapters } from './components/chapters.js?v=20261118';
-import { createPanel } from './components/panel.js?v=20261118';
+import { DATA_URL } from './config.js?v=20261210';
+import { loadData } from './data.js?v=20261210';
+import { createStore } from './store.js?v=20261210';
+import { createActions } from './actions.js?v=20261210';
+import { initModal, initTheme, isModalOpen, showLoadError } from './ui.js?v=20261210';
+import { initialStateFromHash, bindPermalink } from './permalink.js?v=20261210';
+import { createMetricBar } from './components/metricBar.js?v=20261210';
+import { createViewToggle } from './components/viewToggle.js?v=20261210';
+import { createTooltip } from './components/tooltip.js?v=20261210';
+import { createMap } from './components/map.js?v=20261210';
+import { createTimeline } from './components/timeline.js?v=20261210';
+import { createChapters } from './components/chapters.js?v=20261210';
+import { createPanel } from './components/panel.js?v=20261210';
 
 async function boot() {
   initTheme();                    // before the data loads, so the switch always works
