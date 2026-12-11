@@ -172,8 +172,12 @@ Downloads are cached in `.bls-cache/` (git-ignored); without `BLS_CONTACT` the
 script rebuilds from the cache. `node tools/compare-csv.mjs` then shows what
 the rebuild changed against the last committed CSV: the months added, the
 cells BLS revised and any value that went missing (see [Checks](#checks)).
-Afterwards, update the date range in `index.html` (header, description, About
-text) and in this README.
+Afterwards, update the date range, number of months, rebuild date and
+preliminary month in `index.html` (header, description, About text), in
+`README.md` and in this file, and retake the screenshots with
+`node tools/screenshots.mjs`. When the range reaches a new year, also
+change the end year in the page title and in `tools/preview-check.mjs`,
+which checks the title.
 
 ## Link previews
 
